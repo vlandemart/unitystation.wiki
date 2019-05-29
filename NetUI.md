@@ -37,7 +37,8 @@ NetButton is a component, that lets client call server execution on some code wh
 1. Add `NetButton` to gameobject with `Button` component.
 2. Change button's `OnClick()` to `NetButton.ExecuteClient`.
 3. Change netButton's `ServerMethod()` to method you wish to call as a server.
-In the end, it should look like that: ![](https://cdn.discordapp.com/attachments/295186861377323009/583209885299245056/unknown.png)
+In the end, it should look like that: <br>
+![](https://cdn.discordapp.com/attachments/295186861377323009/583209885299245056/unknown.png) <br>
 ### Examples:
 `TabCargo` prefab has lots of buttons with `NetButton` component.
 
