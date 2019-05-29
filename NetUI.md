@@ -3,6 +3,17 @@ This subsection will be describing NetUI elements and how to use them.
 ## Important stuff
 1. `NetTab` stores all `NetUIElement` at the start in the dictionary; because of that, we can use `netTab["elementName"]` to get reference to elements. However, it gives us a restriction - all `NetUIElement` must have unique names in current tab. If you have two `NetLabel` named "text" as children of `NetTab` gameobject - you will get duplicate dictionary key error.
 2. `NetUIElement` has two methods for setting value - `Value` and `SetValue`. The only difference is that `SetValue` calls net update immediately.
+<br>
+If you don't understand how to use a particular component - check examples to see how they are used in existing UI.
+If you still can't understand something - be sure to ask on Discord.
+
+## NetworkTabTrigger
+`NetworkTabTrigger` is a class that allows you to open UI window on player Interaction. The class is abstract, so you will have to inherit it.
+### Usage:
+1. Put an inherited `NetworkTabTrigger` component on item in scene that will open your UI.
+2. Set NetTabType in inspector so it opens correct window on interaction.
+### Examples:
+Just check classes that inherit `NetworkTabTrigger` - `APCInteract`, `CargoConsole`, `NukeInteract`, etc.
 
 ## NetLabel
 NetLabel is used to sync Text component between clients.
@@ -41,3 +52,15 @@ Where current tab's gameobject will be enabled and all others disabled.
 To switch between pages, you will need to call `SetActivePage(NetPage)`, `NextPage()` or `PreviousPage()` methods of your `NetPageSwitcher`
 ### Examples:
 `GUI_Spawner` and `GUI_Cargo` both use NetPages.
+
+## Dynamic Lists
+Dynamics lists are net synced lists of gameobjects.
+For now, there are two types of dynamic lists - `ItemList` which stores prefabs (not actual instances) and `SpawnedObjectList`that contains objects that are spawned ingame.
+### Usage:
+1. Add `SpawnedObjectList` to gameobject that will act as a holder to list elements.
+2. Set its EntryPrefab in the editor. If you won't set it, it will try to Resource.Load gameobject with name `%NetTabType%Entry` (i.e. CargoEntry).
+3. Use `AddObjects(List<GameObject>)` to populate the list with items you need. <br>
+If you need to access entry, you can do `TypeYouNeed entry = myDynamicList.Entries[i] as TypeYouNeed`
+### Examples:
+`GUI_Spawner` which uses `ItemList`. <br>
+Cargo uses inherited class - `GUI_CargoItemList`. You can see usages of it in `GUI_CargoPageSupplies` and `GUI_CargoPageCart`.
